@@ -1,0 +1,10 @@
+.vscode/**
+.vscodeignore
+.gitignore
+src/**
+scripts/**
+tsconfig.json
+dist/test-ipc.js
+**/*.map
+**/*.ts
+*.vsix

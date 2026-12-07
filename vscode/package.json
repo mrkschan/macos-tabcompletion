@@ -53,11 +53,13 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "test:ipc": "node ./dist/test-ipc.js"
+    "test:ipc": "node ./dist/test-ipc.js",
+    "package": "bash ./scripts/package-vsix.sh"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.1",
     "typescript": "^5.7.0"
   },
   "dependencies": {
