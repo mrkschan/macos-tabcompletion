@@ -1,0 +1,66 @@
+{
+  "name": "tabcomplete-spellchecker",
+  "displayName": "TabComplete NSSpellChecker",
+  "description": "VS Code extension connecting to a native Swift AppKit NSSpellChecker daemon via node-ipc",
+  "version": "0.1.0",
+  "publisher": "tabcomplete",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tabcomplete.checkSpelling",
+        "title": "NSSpellChecker: Check Selection or Word"
+      },
+      {
+        "command": "tabcomplete.completeWord",
+        "title": "NSSpellChecker: Complete Word at Cursor"
+      },
+      {
+        "command": "tabcomplete.checkDocument",
+        "title": "NSSpellChecker: Check Active Document"
+      },
+      {
+        "command": "tabcomplete.restartDaemon",
+        "title": "NSSpellChecker: Restart Daemon"
+      }
+    ],
+    "configuration": {
+      "title": "TabComplete NSSpellChecker",
+      "properties": {
+        "tabcomplete.daemonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to the native Swift NSSpellChecker daemon executable. Defaults to the built binary in ../app."
+        },
+        "tabcomplete.language": {
+          "type": "string",
+          "default": "",
+          "description": "Language code passed to NSSpellChecker (empty for automatic system language)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test:ipc": "node ./dist/test-ipc.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "node-ipc": "^9.2.1"
+  }
+}
